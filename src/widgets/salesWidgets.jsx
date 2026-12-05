@@ -96,3 +96,28 @@ export function ExportReport({ data }) {
     </>
   )
 }
+export function ProductTable({ data }) {
+  const total = sum(data.rows, 'revenue')
+  const items = [...new Set(data.rows.map((r) => r.product))]
+    .map((name) => {
+      const rows = data.rows.filter((r) => r.product === name)
+      return { name, orders: sum(rows, 'orders'), revenue: sum(rows, 'revenue') }
+    })
+    .sort((a, b) => b.revenue - a.revenue)
+
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Product</th><th>Orders</th><th>Revenue</th><th>Share</th></tr></thead>
+        <tbody>
+          {items.map((p, i) => (
+            <tr key={p.name}>
+              <td>{i + 1}</td><td>{p.name}</td><td>{p.orders}</td><td>{money(p.revenue)}</td>
+              <td>{total ? Math.round((p.revenue / total) * 100) : 0}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

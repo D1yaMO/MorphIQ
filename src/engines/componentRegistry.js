@@ -14,6 +14,7 @@ export const registry = {
   revenueSummary: item('Sales', 'Revenue summary', 100, S.RevenueSummary, { wide: true }),
   revenueTrend: item('Sales', 'Revenue trend', 95, S.RevenueTrend, { wide: true }),
   productBreakdown: item('Sales', 'Product breakdown', 90, S.ProductBreakdown),
+    productTable: item('Sales', 'Product performance', 85, S.ProductTable, { wide: true }),
   exportReport: item('Sales', 'Report and export', 80, S.ExportReport),
 
   activeAlerts: item('Monitoring', 'Active alerts', 100, M.ActiveAlerts, { urgentBoost: 20 }),

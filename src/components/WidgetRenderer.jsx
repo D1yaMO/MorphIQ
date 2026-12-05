@@ -10,6 +10,7 @@ const why = {
   revenueSummary: 'Your headline numbers.',
   revenueTrend: 'Shows whether sales are rising or falling.',
   productBreakdown: 'Shows which products earn most.',
+    productTable: 'Ranks your products by revenue.',
   exportReport: 'Share your results.',
   activeAlerts: 'Problems that need attention.',
   serverHealth: 'Shows which server is struggling.',
