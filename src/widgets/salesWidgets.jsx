@@ -1,7 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useState } from 'react'
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
-import { sales } from '../data/sales.js'
+import { sales as sample } from '../data/sales.js'
+import { uploaded } from '../utils/dataSource.js'
+import { safeCell } from '../utils/csv.js'
+
+const sales = uploaded('sales') ?? sample
+const months = [...new Set(sales.map((r) => r.month))]
 
 const money = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`
 const sum = (rows, key) => rows.reduce((s, r) => s + r[key], 0)
@@ -9,8 +14,10 @@ const group = (rows, key) =>
   [...new Set(rows.map((r) => r[key]))].map((name) => ({ name, revenue: sum(rows.filter((r) => r[key] === name), 'revenue') }))
 
 export function useSales({ timeframe }) {
-  const [period, setPeriod] = useState({ 'this month': 'Dec', 'last month': 'Nov' }[timeframe] ?? 'All')
-  const [product, setProduct] = useState('All')
+  const [period, setPeriod] = useState(
+    { 'this month': months.at(-1), 'last month': months.at(-2) }[timeframe] ?? 'All'
+  )
+    const [product, setProduct] = useState('All')
   const byProduct = sales.filter((r) => product === 'All' || r.product === product)
   const rows = byProduct.filter((r) => period === 'All' || r.month === period)
   return { period, setPeriod, product, setProduct, byProduct, rows }
@@ -76,7 +83,7 @@ export function ExportReport({ data }) {
   const [report, setReport] = useState('')
 
   const exportCsv = () => {
-    const csv = ['Month,Product,Orders,Revenue', ...rows.map((r) => `${r.month},${r.product},${r.orders},${r.revenue}`)].join('\n')
+    const csv = ['Month,Product,Orders,Revenue', ...rows.map((r) => [r.month, r.product, r.orders, r.revenue].map(safeCell).join(','))].join('\n')
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
     const a = document.createElement('a')
     a.href = url
