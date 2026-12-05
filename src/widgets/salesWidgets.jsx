@@ -8,7 +8,7 @@ const group = (rows, key) =>
   [...new Set(rows.map((r) => r[key]))].map((name) => ({ name, revenue: sum(rows.filter((r) => r[key] === name), 'revenue') }))
 
 export function useSales({ timeframe }) {
-  const [period, setPeriod] = useState(timeframe === 'this month' ? 'Dec' : 'All')
+  const [period, setPeriod] = useState({ 'this month': 'Dec', 'last month': 'Nov' }[timeframe] ?? 'All')
   const [product, setProduct] = useState('All')
   const byProduct = sales.filter((r) => product === 'All' || r.product === product)
   const rows = byProduct.filter((r) => period === 'All' || r.month === period)

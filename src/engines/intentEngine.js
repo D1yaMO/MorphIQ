@@ -19,9 +19,11 @@ export function detectIntent(input) {
     intent: unclear ? null : best.name,
     keywords: unclear ? [] : best.matched,
     confidence: unclear ? 0 : best.matched.length / (best.matched.length + second.matched.length),
-    timeframe: has(text, 'today') ? 'today'
+        timeframe: has(text, 'today') ? 'today'
       : has(text, 'yesterday') ? 'yesterday'
       : has(text, 'this month') ? 'this month'
+      : has(text, 'last month') || has(text, 'previous month') ? 'last month'
+      : has(text, 'last 6 months') || has(text, 'last six months') ? 'last 6 months'
       : 'not specified',
     urgent: ['urgent', 'asap', 'immediately', 'critical'].some((w) => has(text, w)),
   }
