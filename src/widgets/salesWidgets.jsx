@@ -21,13 +21,17 @@ export function RevenueSummary({ data }) {
   const orders = sum(rows, 'orders')
   return (
     <>
-      <div className="filters">
-        <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value)}>
-          {['All', ...new Set(sales.map((r) => r.month))].map((m) => <option key={m}>{m}</option>)}
-        </select>
-        <select aria-label="Product" value={product} onChange={(e) => setProduct(e.target.value)}>
-          {['All', ...new Set(sales.map((r) => r.product))].map((p) => <option key={p}>{p}</option>)}
-        </select>
+            <div className="filters">
+        <label>Period{' '}
+          <select value={period} onChange={(e) => setPeriod(e.target.value)}>
+            {['All', ...new Set(sales.map((r) => r.month))].map((m) => <option key={m}>{m}</option>)}
+          </select>
+        </label>
+        <label>Product{' '}
+          <select value={product} onChange={(e) => setProduct(e.target.value)}>
+            {['All', ...new Set(sales.map((r) => r.product))].map((p) => <option key={p}>{p}</option>)}
+          </select>
+        </label>
       </div>
       <div className="stats">
         <div>Total revenue<strong>{money(revenue)}</strong></div>

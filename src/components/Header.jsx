@@ -1,11 +1,31 @@
-export default function Header() {
+import { Moon, Sun } from 'lucide-react'
+import Illustration from './Illustration.jsx'
+
+const text = {
+  Home: ['Hi there 👋', 'Tell me what you want to do, and I will arrange the screen for it.'],
+  Transactions: ['Let’s find those payments', 'Pick a transaction to see why it failed.'],
+  Sales: ['Your sales story', 'Choose a period, review it and export.'],
+  Monitoring: ['System check-up', 'Open an alert to see what needs attention.'],
+}
+
+export default function Header({ space, theme, onTheme, large, onLarge, calm, onCalm }) {
+  const [title, subtitle] = text[space]
+  const home = space === 'Home'
   return (
-    <header className="header">
+    <header className={home ? 'hero' : 'hero compact'}>
       <div>
-        <h1>Adaptive workspace</h1>
-        <p>Your workspace, your intent</p>
+        <span className="badge">Demo data</span>
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
       </div>
-      <span className="badge">Demo data</span>
+      {home && <Illustration type={space} />}
+      <div className="tools">
+        <button className="chip" aria-pressed={large} onClick={onLarge}>Larger text</button>
+        <button className="chip" aria-pressed={calm} onClick={onCalm}>Reduce motion</button>
+        <button className="chip" onClick={onTheme} aria-label="Switch light or dark theme">
+          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+      </div>
     </header>
   )
 }

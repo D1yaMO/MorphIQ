@@ -1,6 +1,6 @@
 const intents = {
   Transactions: ['transaction', 'payment', 'fail', 'refund'],
-  Sales: ['sale', 'revenue', 'order', 'product', 'report'],
+  Sales: ['sale', 'revenue', 'orders', 'product', 'report'],
   Monitoring: ['server', 'system', 'health', 'error', 'performance', 'cpu', 'memory', 'alert'],
 }
 

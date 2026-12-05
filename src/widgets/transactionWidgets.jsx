@@ -44,12 +44,16 @@ export function TransactionTable({ data }) {
   )
   return (
     <>
-      <div className="filters">
+           <div className="filters">
         <input placeholder="Search ID" aria-label="Search ID" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          {['All', 'Failed', 'Success', 'Resolved'].map((s) => <option key={s}>{s}</option>)}
-        </select>
-        <input type="date" aria-label="Date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <label>Status{' '}
+          <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            {['All', 'Failed', 'Success', 'Resolved'].map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </label>
+        <label>Date{' '}
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </label>
       </div>
       <div className="table-wrap">
         <table>
@@ -58,7 +62,7 @@ export function TransactionTable({ data }) {
             {visible.map((r) => (
               <tr key={r.id} className={r.id === selectedId ? 'selected' : ''}>
                 <td><button className="link" onClick={() => setSelectedId(r.id)}>{r.id}</button></td>
-                <td>{r.customer}</td><td>₹{r.amount}</td><td>{r.status}</td>
+                <td>{r.customer}</td><td>₹{r.amount}</td><td><span className={`tag ${r.status}`}>{r.status}</span></td>
               </tr>
             ))}
           </tbody>

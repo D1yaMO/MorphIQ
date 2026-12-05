@@ -21,17 +21,19 @@ export function ActiveAlerts({ data }) {
   return (
     <>
       <div className="filters">
-        <select aria-label="Severity" value={severity} onChange={(e) => setSeverity(e.target.value)}>
-          {['All', 'Critical', 'Warning'].map((s) => <option key={s}>{s}</option>)}
-        </select>
+        <label>Severity{' '}
+          <select value={severity} onChange={(e) => setSeverity(e.target.value)}>
+            {['All', 'Critical', 'Warning'].map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </label>
       </div>
-      <ul className="list">
-        {data.items.filter((a) => severity === 'All' || a.severity === severity).map((a) => (
-          <li key={a.id}>
-            <button className="link" onClick={() => data.setSelectedId(a.id)}>{a.severity}: {a.title}</button> ({a.state})
-          </li>
-        ))}
-      </ul>
+      {data.items.filter((a) => severity === 'All' || a.severity === severity).map((a) => (
+        <button key={a.id} className="alert-row" onClick={() => data.setSelectedId(a.id)}>
+          <span className={`tag ${a.severity}`}>{a.severity}</span>
+          <b>{a.title}</b>
+          <small>{a.state}</small>
+        </button>
+      ))}
     </>
   )
 }

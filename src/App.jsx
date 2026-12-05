@@ -7,6 +7,9 @@ import { detectIntent } from './engines/intentEngine.js'
 import { buildPlan, defaultOrder } from './engines/layoutEngine.js'
 import { useStored } from './hooks/useStored.js'
 import { save } from './utils/storage.js'
+import Overview from './components/Overview.jsx'
+
+
 
 export default function App() {
   const [plan, setPlan] = useState(null)
@@ -15,11 +18,16 @@ export default function App() {
   const [history, setHistory] = useStored('history', [])
   const [large, setLarge] = useStored('large', false)
   const [calm, setCalm] = useStored('calm', false)
+  const [theme, setTheme] = useStored('theme', 'light')
+  const space = plan?.intent || 'Home'
 
   useEffect(() => {
-    document.documentElement.classList.toggle('large', large)
-    document.documentElement.classList.toggle('calm', calm)
-  }, [large, calm])
+    const root = document.documentElement
+    root.classList.toggle('large', large)
+    root.classList.toggle('calm', calm)
+    root.dataset.theme = theme
+    root.dataset.space = space
+  }, [large, calm, theme, space])
 
   const show = (intent, context) => {
     setPlan(buildPlan(intent, context))
@@ -27,6 +35,10 @@ export default function App() {
   }
 
   const handleObjective = (text) => {
+    const start = performance.now()
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => console.log(`Transformed in ${Math.round(performance.now() - start)} ms`))
+    )
     const detected = detectIntent(text)
     setResult(detected)
     show(detected.intent, detected)
@@ -54,21 +66,19 @@ export default function App() {
     <div className="app">
       <Sidebar active={plan?.intent || 'Overview'} onSelect={selectView} plan={plan} />
       <main className="main">
-        <Header />
-        <div className="chips">
-          <button className="chip" aria-pressed={large} onClick={() => setLarge(!large)}>Larger text</button>
-          <button className="chip" aria-pressed={calm} onClick={() => setCalm(!calm)}>Reduce motion</button>
-        </div>
+        <Header space={space} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+  large={large} onLarge={() => setLarge(!large)} calm={calm} onCalm={() => setCalm(!calm)} />
         <IntentInput onSubmit={handleObjective} />
-
         {history.length > 0 && (
-          <div className="chips" aria-label="Recent tasks">
-            <span>Recent:</span>
-            {history.map((t) => (
-              <button className="chip" key={t} onClick={() => handleObjective(t)}>{t}</button>
-            ))}
-          </div>
-        )}
+  <div className="chips">
+    <span>Recent:</span>
+    {history.map((t) => (
+      <button className="chip" key={t} onClick={() => handleObjective(t)}>↺ {t}</button>
+    ))}
+    <button className="link" onClick={() => setHistory([])}>Clear</button>
+  </div>
+)}
+        
 
         {result && !result.intent && (
           <section className="card" role="alert">
@@ -77,20 +87,13 @@ export default function App() {
           </section>
         )}
         {result?.intent && (
-          <p>
-            Matched: {result.keywords.join(', ')} · Timeframe: {result.timeframe} · Match score:{' '}
-            {Math.round(result.confidence * 100)}%
-          </p>
+          <p>I understood: <b>{result.intent}</b> (matched “{result.keywords.join(', ')}”)</p>
         )}
 
         {plan ? (
           <WidgetRenderer key={run} plan={plan} onMove={move} onReset={reset} />
         ) : (
-          <div className="stats">
-            <div className="card">Transactions<strong>40</strong>demo records</div>
-            <div className="card">Sales<strong>6</strong>months of data</div>
-            <div className="card">Monitoring<strong>3</strong>servers</div>
-          </div>
+          <Overview onPick={handleObjective} />
         )}
       </main>
     </div>
