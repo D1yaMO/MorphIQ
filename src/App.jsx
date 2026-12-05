@@ -9,6 +9,7 @@ import { useStored } from './hooks/useStored.js'
 import { save } from './utils/storage.js'
 import Overview from './components/Overview.jsx'
 import { loadModel, classify } from './engines/aiIntent.js'
+import DataPanel from './components/DataPanel.jsx'
 
 
 
@@ -89,6 +90,7 @@ export default function App() {
   large={large} onLarge={() => setLarge(!large)} calm={calm} onCalm={() => setCalm(!calm)} />
         <IntentInput onSubmit={handleObjective} />
         <small>AI model: {model}</small>
+        <DataPanel />
         {history.length > 0 && (
   <div className="chips">
     <span>Recent:</span>
