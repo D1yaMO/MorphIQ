@@ -110,3 +110,13 @@ summary { cursor: pointer; }
   .tools { left: 14px; flex-wrap: wrap; justify-content: flex-end; }
   .hero, .hero.compact { padding-top: 100px; }
 }
+.recharts-line-curve { stroke-width: 3.5px; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; z-index: 10; }
+
+@media (max-width: 720px) {
+  .sidebar { height: auto; padding: 10px 14px; }
+  .sidebar .logo { margin-bottom: 8px; }
+  .sidebar nav[aria-label="In this workspace"] { display: none; }
+}
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo img { object-fit: contain; }

@@ -11,7 +11,7 @@ const items = [
 export default function Sidebar({ active, onSelect, plan }) {
   return (
     <aside className="sidebar">
-      <div className="logo">MorphIQ</div>
+         <div className="logo"><img src="/logo.png" alt="MorphIQ" width="150" /></div>
       <nav>
         {items.map(({ label, icon: Icon }) => (
           <button key={label} className={label === active ? 'nav-item active' : 'nav-item'} onClick={() => onSelect(label)}>
