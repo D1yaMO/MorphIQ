@@ -1,0 +1,94 @@
+import { useState } from 'react'
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { sales } from '../data/sales.js'
+
+const money = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`
+const sum = (rows, key) => rows.reduce((s, r) => s + r[key], 0)
+const group = (rows, key) =>
+  [...new Set(rows.map((r) => r[key]))].map((name) => ({ name, revenue: sum(rows.filter((r) => r[key] === name), 'revenue') }))
+
+export function useSales({ timeframe }) {
+  const [period, setPeriod] = useState(timeframe === 'this month' ? 'Dec' : 'All')
+  const [product, setProduct] = useState('All')
+  const byProduct = sales.filter((r) => product === 'All' || r.product === product)
+  const rows = byProduct.filter((r) => period === 'All' || r.month === period)
+  return { period, setPeriod, product, setProduct, byProduct, rows }
+}
+
+export function RevenueSummary({ data }) {
+  const { period, setPeriod, product, setProduct, rows } = data
+  const revenue = sum(rows, 'revenue')
+  const orders = sum(rows, 'orders')
+  return (
+    <>
+      <div className="filters">
+        <select aria-label="Period" value={period} onChange={(e) => setPeriod(e.target.value)}>
+          {['All', ...new Set(sales.map((r) => r.month))].map((m) => <option key={m}>{m}</option>)}
+        </select>
+        <select aria-label="Product" value={product} onChange={(e) => setProduct(e.target.value)}>
+          {['All', ...new Set(sales.map((r) => r.product))].map((p) => <option key={p}>{p}</option>)}
+        </select>
+      </div>
+      <div className="stats">
+        <div>Total revenue<strong>{money(revenue)}</strong></div>
+        <div>Total orders<strong>{orders}</strong></div>
+        <div>Average order value<strong>{money(orders ? revenue / orders : 0)}</strong></div>
+      </div>
+    </>
+  )
+}
+
+export function RevenueTrend({ data }) {
+  const [type, setType] = useState('Line')
+  const Chart = type === 'Line' ? LineChart : BarChart
+  return (
+    <>
+      <button className="btn" onClick={() => setType(type === 'Line' ? 'Bar' : 'Line')}>
+        Switch to {type === 'Line' ? 'bar' : 'line'}
+      </button>
+      <ResponsiveContainer width="100%" height={260}>
+        <Chart data={group(data.byProduct, 'month')}>
+          <XAxis dataKey="name" /><YAxis width={90} /><Tooltip />
+          {type === 'Line' ? <Line dataKey="revenue" stroke="#5b4bdb" /> : <Bar dataKey="revenue" fill="#5b4bdb" />}
+        </Chart>
+      </ResponsiveContainer>
+    </>
+  )
+}
+
+export function ProductBreakdown({ data }) {
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <BarChart data={group(data.rows, 'product')}>
+        <XAxis dataKey="name" /><YAxis width={90} /><Tooltip /><Bar dataKey="revenue" fill="#10b981" />
+      </BarChart>
+    </ResponsiveContainer>
+  )
+}
+
+export function ExportReport({ data }) {
+  const { rows, period, product } = data
+  const [report, setReport] = useState('')
+
+  const exportCsv = () => {
+    const csv = ['Month,Product,Orders,Revenue', ...rows.map((r) => `${r.month},${r.product},${r.orders},${r.revenue}`)].join('\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'sales-demo.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <>
+      <div className="filters">
+        <button className="btn" onClick={() => setReport(`Period: ${period}. Product: ${product}. Revenue ${money(sum(rows, 'revenue'))} from ${sum(rows, 'orders')} orders.`)}>
+          Generate report
+        </button>
+        <button className="btn" onClick={exportCsv}>Export CSV</button>
+      </div>
+      {report && <p>{report}</p>}
+    </>
+  )
+}
