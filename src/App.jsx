@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Sidebar from './components/Sidebar.jsx'
 import Header from './components/Header.jsx'
 import IntentInput from './components/IntentInput.jsx'
@@ -8,6 +8,7 @@ import { buildPlan, defaultOrder } from './engines/layoutEngine.js'
 import { useStored } from './hooks/useStored.js'
 import { save } from './utils/storage.js'
 import Overview from './components/Overview.jsx'
+import { loadModel, classify } from './engines/aiIntent.js'
 
 
 
@@ -20,6 +21,12 @@ export default function App() {
   const [calm, setCalm] = useStored('calm', false)
   const [theme, setTheme] = useStored('theme', 'light')
   const space = plan?.intent || 'Home'
+    const latest = useRef(0)
+  const [model, setModel] = useState('loading')
+
+  useEffect(() => {
+    loadModel().then(() => setModel('ready'), () => setModel('unavailable'))
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -34,18 +41,25 @@ export default function App() {
     setRun((n) => n + 1)
   }
 
-  const handleObjective = (text) => {
-    const start = performance.now()
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => console.log(`Transformed in ${Math.round(performance.now() - start)} ms`))
-    )
-    const detected = detectIntent(text)
+    const handleObjective = async (text) => {
+    const request = ++latest.current
+    const detected = { ...detectIntent(text), method: 'keywords' }
+    if (model === 'ready') {
+      try {
+        const ai = await classify(text)
+        if (ai.intent) Object.assign(detected, { intent: ai.intent, method: 'AI model' })
+      } catch {
+        // keep the keyword result
+      }
+    }
+    if (request !== latest.current) return
     setResult(detected)
     show(detected.intent, detected)
-    if (detected.intent) setHistory([text, ...history.filter((t) => t !== text)].slice(0, 5))
+    if (detected.intent) setHistory((h) => [text, ...h.filter((t) => t !== text)].slice(0, 5))
   }
 
   const selectView = (name) => {
+      latest.current++
     setResult(null)
     show(name)
   }
@@ -69,6 +83,7 @@ export default function App() {
         <Header space={space} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
   large={large} onLarge={() => setLarge(!large)} calm={calm} onCalm={() => setCalm(!calm)} />
         <IntentInput onSubmit={handleObjective} />
+        <small>AI model: {model}</small>
         {history.length > 0 && (
   <div className="chips">
     <span>Recent:</span>
@@ -87,7 +102,7 @@ export default function App() {
           </section>
         )}
         {result?.intent && (
-          <p>I understood: <b>{result.intent}</b> (matched “{result.keywords.join(', ')}”)</p>
+          <p>I understood: <b>{result.intent}</b> (using {result.method})</p>
         )}
 
         {plan ? (
