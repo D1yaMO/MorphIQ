@@ -20,6 +20,7 @@ export const registry = {
   activeAlerts: item('Monitoring', 'Active alerts', 100, M.ActiveAlerts, { urgentBoost: 20 }),
   serverHealth: item('Monitoring', 'Server health', 95, M.ServerHealth, { wide: true }),
   errorDetails: item('Monitoring', 'Error details', 90, M.ErrorDetails, { urgentBoost: 20 }),
+    errorLogs: item('Monitoring', 'Error logs', 88, M.ErrorLogs, { wide: true, urgentBoost: 20 }),
   performanceTrends: item('Monitoring', 'Performance trends', 85, M.PerformanceTrends, { wide: true }),
 }
 

@@ -1,7 +1,7 @@
 import { useStored } from '../hooks/useStored.js'
 import { useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts'
-import { servers, trend, alerts } from '../data/monitoring.js'
+import { servers, trend, alerts, errorLogs } from '../data/monitoring.js'
 
 export function useMonitoring() {
   const [items, setItems] = useStored(
@@ -68,15 +68,51 @@ export function ErrorDetails({ data }) {
 }
 
 export function PerformanceTrends() {
-  return [['CPU and memory %', ['cpu', 'memory']], ['API response time (ms)', ['response']]].map(([title, keys]) => (
-    <div key={title}>
-      <p>Server 01: {title}</p>
-      <ResponsiveContainer width="100%" height={220}>
-        <LineChart data={trend}>
-          <XAxis dataKey="time" /><YAxis /><Tooltip /><Legend />
-          {keys.map((k) => <Line key={k} dataKey={k} stroke={k === 'memory' ? '#10b981' : '#5b4bdb'} />)}
-        </LineChart>
-      </ResponsiveContainer>
+  const [name, setName] = useState('Server 01')
+  const server = servers.find((s) => s.name === name)
+  // Simulated history, scaled to each server's current values
+  const points = trend.map((t) => ({
+    time: t.time,
+    cpu: Math.round((t.cpu * server.cpu) / 85),
+    memory: Math.round((t.memory * server.memory) / 72),
+    response: Math.round((t.response * server.responseTime) / 450),
+  }))
+
+  return (
+    <>
+      <div className="filters">
+        <label>Server{' '}
+          <select value={name} onChange={(e) => setName(e.target.value)}>
+            {servers.map((s) => <option key={s.name}>{s.name}</option>)}
+          </select>
+        </label>
+      </div>
+      {[['CPU and memory %', ['cpu', 'memory']], ['API response time (ms)', ['response']]].map(([title, keys]) => (
+        <div key={title}>
+          <p>{name}: {title}</p>
+          <ResponsiveContainer width="100%" height={220}>
+            <LineChart data={points}>
+              <XAxis dataKey="time" /><YAxis /><Tooltip /><Legend />
+              {keys.map((k) => <Line key={k} dataKey={k} stroke={k === 'memory' ? '#10b981' : '#5b4bdb'} />)}
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      ))}
+    </>
+  )
+}
+
+export function ErrorLogs() {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Server</th><th>Code</th><th>Message</th></tr></thead>
+        <tbody>
+          {errorLogs.map((l) => (
+            <tr key={l.time}><td>{l.time}</td><td>{l.server}</td><td>{l.code}</td><td>{l.message}</td></tr>
+          ))}
+        </tbody>
+      </table>
     </div>
-  ))
+  )
 }

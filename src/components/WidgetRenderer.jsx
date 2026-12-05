@@ -15,6 +15,7 @@ const why = {
   activeAlerts: 'Problems that need attention.',
   serverHealth: 'Shows which server is struggling.',
   errorDetails: 'Explains the selected alert.',
+    errorLogs: 'Recent errors from your servers.',
   performanceTrends: 'Shows how things changed over time.',
 }
 
