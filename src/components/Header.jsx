@@ -1,5 +1,6 @@
 import { Moon, Sun } from 'lucide-react'
 import Illustration from './Illustration.jsx'
+import { clearAll } from '../utils/storage.js'
 
 const text = {
   Home: ['Hi there 👋', 'Tell me what you want to do, and I will arrange the screen for it.'],
@@ -20,6 +21,12 @@ export default function Header({ space, theme, onTheme, large, onLarge, calm, on
       </div>
       {home && <Illustration type={space} />}
       <div className="tools">
+                <button className="chip" onClick={() => {
+          if (window.confirm('Erase your history, layouts and settings on this browser?')) {
+            clearAll()
+            window.location.reload()
+          }
+        }}>Clear my data</button>
         <button className="chip" aria-pressed={large} onClick={onLarge}>Larger text</button>
         <button className="chip" aria-pressed={calm} onClick={onCalm}>Reduce motion</button>
         <button className="chip" onClick={onTheme} aria-label="Switch light or dark theme">

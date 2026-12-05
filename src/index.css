@@ -106,3 +106,7 @@ html.calm .widget { animation: none; }
 .step.now { background: var(--accent); color: #fff; font-weight: 800; }
 details { color: var(--muted); font-size: .8rem; margin-top: 4px; }
 summary { cursor: pointer; }
+@media (max-width: 720px) {
+  .tools { left: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .hero, .hero.compact { padding-top: 100px; }
+}

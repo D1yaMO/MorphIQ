@@ -13,3 +13,10 @@ export function save(key, value, store = localStorage) {
     // storage unavailable: keep working without saving
   }
 }
+export function clearAll() {
+  for (const store of [localStorage, sessionStorage]) {
+    Object.keys(store)
+      .filter((key) => key.startsWith('morphiq-'))
+      .forEach((key) => store.removeItem(key))
+  }
+}
