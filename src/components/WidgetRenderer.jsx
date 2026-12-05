@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { registry, hooks } from '../engines/componentRegistry.js'
 import FeedbackPanel from './FeedbackPanel.jsx'
 
@@ -32,7 +33,8 @@ function currentStep(intent, selected) {
 }
 
 export default function WidgetRenderer({ plan, onMove, onTop, onReset }) {
-  const useData = hooks[plan.intent]
+    const [showAll, setShowAll] = useState(false)
+    const useData = hooks[plan.intent]
   const data = useData(plan)
   const step = currentStep(plan.intent, data.selected)
   const last = plan.components.length - 1
@@ -47,7 +49,7 @@ export default function WidgetRenderer({ plan, onMove, onTop, onReset }) {
           ))}
         </div>
       </div>
-      <div className="workspace">
+        <div className={showAll ? 'workspace compactable all' : 'workspace compactable'}>
         {plan.components.map((id, i) => {
           const { component: Widget, title, wide } = registry[id]
           return (
@@ -67,6 +69,11 @@ export default function WidgetRenderer({ plan, onMove, onTop, onReset }) {
           )
         })}
       </div>
+            {plan.components.length > 3 && (
+        <button className="btn more" onClick={() => setShowAll(!showAll)}>
+          {showAll ? 'Show fewer sections' : `Show ${plan.components.length - 3} more sections`}
+        </button>
+      )}
       <FeedbackPanel plan={plan} onTop={onTop} onReset={onReset} />
     </>
   )
