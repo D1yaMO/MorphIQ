@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useStored } from '../hooks/useStored.js'
 import { useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts'
