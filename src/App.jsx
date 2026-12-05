@@ -70,6 +70,11 @@ export default function App() {
     setPlan({ ...plan, components })
     if (!plan.urgent) save(`order-${plan.intent}`, components)
   }
+  const moveToTop = (id) => {
+    const components = [id, ...plan.components.filter((c) => c !== id)]
+    setPlan({ ...plan, components })
+    if (!plan.urgent) save(`order-${plan.intent}`, components)
+  }
 
   const reset = () => {
     save(`order-${plan.intent}`, null)
@@ -106,7 +111,7 @@ export default function App() {
         )}
 
         {plan ? (
-          <WidgetRenderer key={run} plan={plan} onMove={move} onReset={reset} />
+          <WidgetRenderer key={run} plan={plan} onMove={move} onTop={moveToTop} onReset={reset} />
         ) : (
           <Overview onPick={handleObjective} />
         )}

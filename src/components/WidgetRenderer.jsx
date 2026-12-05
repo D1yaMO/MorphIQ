@@ -29,7 +29,7 @@ function currentStep(intent, selected) {
   return -1
 }
 
-export default function WidgetRenderer({ plan, onMove, onReset }) {
+export default function WidgetRenderer({ plan, onMove, onTop, onReset }) {
   const useData = hooks[plan.intent]
   const data = useData(plan)
   const step = currentStep(plan.intent, data.selected)
@@ -65,7 +65,7 @@ export default function WidgetRenderer({ plan, onMove, onReset }) {
           )
         })}
       </div>
-      <FeedbackPanel intent={plan.intent} onReset={onReset} />
+      <FeedbackPanel plan={plan} onTop={onTop} onReset={onReset} />
     </>
   )
 }
