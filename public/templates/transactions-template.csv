@@ -1,0 +1,6 @@
+id,customer,amount,status,reason,date
+TXN2001,Customer A,4500,Failed,Insufficient funds,2026-12-05
+TXN2002,Customer B,1200,Success,,2026-12-05
+TXN2003,Customer C,8900,Failed,Card expired,2026-12-05
+TXN2004,Customer D,650,Success,,2026-12-04
+TXN2005,Customer E,3100,Failed,Network timeout,2026-12-04
