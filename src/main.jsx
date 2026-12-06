@@ -11,4 +11,11 @@ hydrate().finally(() => {
       <App />
     </StrictMode>
   )
+  // Show the logo screen for about 1.3 seconds in total, then fade it out
+  const splash = document.getElementById('splash')
+  setTimeout(() => {
+    splash?.classList.add('hide')
+    try { sessionStorage.setItem('morphiq-seen', '1') } catch { /* ignore */ }
+    setTimeout(() => splash?.remove(), 600)
+  }, Math.max(0, 1700 - performance.now()))
 })

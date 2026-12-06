@@ -5,9 +5,29 @@
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MorphIQ</title>
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; transition: opacity .5s ease; }
+      #splash.hide { opacity: 0; pointer-events: none; }
+      #splash img { width: min(440px, 78vw); height: auto; border-radius: 12px; animation: splash-glow 1.2s linear infinite; }
+      html.seen #splash { display: none; }
+      @keyframes splash-glow {
+        0%, 100% { box-shadow: 0 0 34px 6px rgb(109 74 255 / .75); }
+        25% { box-shadow: 0 0 34px 6px rgb(239 68 68 / .75); }
+        50% { box-shadow: 0 0 34px 6px rgb(16 185 129 / .75); }
+        75% { box-shadow: 0 0 34px 6px rgb(37 99 235 / .75); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash { transition: none; }
+        #splash img { animation: none; box-shadow: 0 0 30px 6px rgb(109 74 255 / .6); }
+      }
+    </style>
+    <script>
+      try { if (sessionStorage.getItem('morphiq-seen')) document.documentElement.classList.add('seen') } catch { /* no storage */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="splash"><img src="/logo.png" alt="MorphIQ" /></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
