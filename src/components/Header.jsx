@@ -1,6 +1,7 @@
 import { Moon, Sun } from 'lucide-react'
 import Illustration from './Illustration.jsx'
 import { clearAll } from '../utils/storage.js'
+import { uploaded } from '../utils/dataSource.js'
 
 const text = {
   Home: ['Hi there 👋', 'Tell me what you want to do, and I will arrange the screen for it.'],
@@ -12,10 +13,14 @@ const text = {
 export default function Header({ space, theme, onTheme, large, onLarge, calm, onCalm }) {
   const [title, subtitle] = text[space]
   const home = space === 'Home'
+    const own = { Sales: uploaded('sales'), Transactions: uploaded('transactions') }
+  const label = home
+    ? (own.Sales || own.Transactions ? 'Your data + demo data' : 'Demo data')
+    : (own[space] ? 'Your data' : 'Demo data')
   return (
     <header className={home ? 'hero' : 'hero compact'}>
       <div>
-        <span className="badge">Demo data</span>
+                <span className="badge">{label}</span>
         <h1>{title}</h1>
         <p>{subtitle}</p>
       </div>

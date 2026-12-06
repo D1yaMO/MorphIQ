@@ -1,6 +1,8 @@
 import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer } from 'recharts'
-import { transactions, today } from '../data/transactions.js'
-import { sales } from '../data/sales.js'
+import { transactions, today } from '../data/activeTransactions.js'
+import { sales as sample } from '../data/sales.js'
+import { uploaded } from '../utils/dataSource.js'
+const sales = uploaded('sales') ?? sample
 import { servers, alerts } from '../data/monitoring.js'
 import { load } from '../utils/storage.js'
 
@@ -57,7 +59,7 @@ export default function Overview({ onPick }) {
           ))}
         </section>
         <section className="card widget wide">
-          <h3>Recent failed payments ({failed.length} today)</h3>
+                    <h3>Recent failed payments ({failed.length} on {today})</h3>
           {failed.slice(0, 4).map((r) => (
             <p className="row" key={r.id}>{r.id} · {r.customer} · ₹{r.amount} · {r.reason}</p>
           ))}
