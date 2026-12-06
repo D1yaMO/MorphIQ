@@ -128,7 +128,7 @@ summary { cursor: pointer; }
 .data-panel { font-size: .9rem; }
 .data-panel .filters { align-items: center; }
 .data-panel b { text-transform: capitalize; }
-.tools { z-index: 20; }
+.tools { z-index: 5; }
 .menu { margin: 0; font-size: .85rem; color: var(--text); }
 .menu summary { list-style: none; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--card); }
 .drop { position: absolute; right: 0; top: calc(100% + 8px); width: 340px; max-width: calc(100vw - 56px); padding: 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); box-shadow: 0 12px 30px rgb(0 0 0 / .18); }
