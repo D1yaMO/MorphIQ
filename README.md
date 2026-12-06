@@ -17,6 +17,7 @@ Section reordering and feedback, saved in the browser
 Overview dashboard, step highlighting and "Why am I seeing this?" notes
 Light and dark themes, larger text, reduced motion, compact phone view
 Recent tasks and a "Clear my data" button
+Upload your own sales and transactions CSV files, with templates and validation
 How it works
 User request
 Intent: AI model withkeyword fallback
@@ -44,10 +45,12 @@ Tech stack
 React, Vite, JavaScript, CSS, Recharts, Lucide React, Transformers.js
 
 Limitations
-All business data is simulated, and server history is scaled sample data
+Monitoring data is simulated. Sales and transactions use sample data unless you upload CSV files
+Dates must be YYYY-MM-DD, files must be under 1 MB and 5000 rows
+"This month" means the latest month in the data
 The AI model only decides which workspace to open
 Preferences are stored in this browser only
 There is no login or backend, so it is not ready for real business data
 Future work
 
-CSV upload, live data integrations, more task domains, user accounts and richer personalization.
+Monitoring data import, live data integrations, more task domains, user accounts and richer personalization.
