@@ -1,4 +1,7 @@
 import { load, save } from './storage.js'
+  Object.keys(sessionStorage)
+    .filter((key) => key.startsWith('morphiq-rows-'))
+    .forEach((key) => sessionStorage.removeItem(key))
 
 export const uploaded = (type) => {
   const rows = load(`data-${type}`, null)

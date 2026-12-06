@@ -2,12 +2,11 @@
 import { useStored } from '../hooks/useStored.js'
 import { useState } from 'react'
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts'
-import { transactions, today } from '../data/transactions.js'
-
+import { transactions, today } from '../data/activeTransactions.js'
 const colors = ['#5b4bdb', '#f59e0b', '#ef4444', '#10b981']
 
 const yesterday = () => {
-  const d = new Date()
+  const d = new Date(`${today}T12:00:00`)
   d.setDate(d.getDate() - 1)
   return d.toLocaleDateString('en-CA')
 }
