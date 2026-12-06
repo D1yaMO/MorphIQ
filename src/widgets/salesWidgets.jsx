@@ -61,7 +61,7 @@ export function RevenueTrend({ data }) {
       <ResponsiveContainer width="100%" height={260}>
         <Chart data={group(data.byProduct, 'month')}>
           <XAxis dataKey="name" /><YAxis width={90} /><Tooltip />
-          {type === 'Line' ? <Line dataKey="revenue" stroke="#5b4bdb" /> : <Bar dataKey="revenue" fill="#5b4bdb" />}
+          {type === 'Line' ? <Line dataKey="revenue" stroke="#5b4bdb" /> : <Bar dataKey="revenue" fill="#5b4bdb" maxBarSize={28} />}
         </Chart>
       </ResponsiveContainer>
     </>
@@ -72,7 +72,7 @@ export function ProductBreakdown({ data }) {
   return (
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={group(data.rows, 'product')}>
-        <XAxis dataKey="name" /><YAxis width={90} /><Tooltip /><Bar dataKey="revenue" fill="#10b981" />
+                <XAxis dataKey="name" /><YAxis width={90} /><Tooltip /><Bar dataKey="revenue" fill="#10b981" maxBarSize={28} />
       </BarChart>
     </ResponsiveContainer>
   )

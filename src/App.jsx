@@ -9,7 +9,7 @@ import { useStored } from './hooks/useStored.js'
 import { save } from './utils/storage.js'
 import Overview from './components/Overview.jsx'
 import { loadModel, classify } from './engines/aiIntent.js'
-import DataPanel from './components/DataPanel.jsx'
+
 
 
 
@@ -89,8 +89,8 @@ export default function App() {
         <Header space={space} theme={theme} onTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
   large={large} onLarge={() => setLarge(!large)} calm={calm} onCalm={() => setCalm(!calm)} />
         <IntentInput onSubmit={handleObjective} />
-        <small>AI model: {model}</small>
-        <DataPanel />
+        {model !== 'ready' && <small>AI model: {model === 'loading' ? 'loading…' : 'unavailable, using keywords'}</small>}
+        
         {history.length > 0 && (
   <div className="chips">
     <span>Recent:</span>

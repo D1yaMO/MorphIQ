@@ -24,11 +24,7 @@ export default function Overview({ onPick }) {
 
   return (
     <>
-      <ol className="how">
-        <li><b>1. Say your goal</b>Type it, or pick a card below.</li>
-        <li><b>2. The screen rearranges</b>The most useful sections come first.</li>
-        <li><b>3. Finish the task</b>Follow the highlighted step.</li>
-      </ol>
+      
       <div className="tasks">
         {tasks.map(([icon, title, info, query]) => (
           <button className="task" key={title} onClick={() => onPick(query)}>
@@ -41,7 +37,7 @@ export default function Overview({ onPick }) {
           <h3>Monthly revenue</h3>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={revenue}>
-              <XAxis dataKey="month" /><Tooltip /><Bar dataKey="revenue" fill="#6d4aff" radius={8} />
+              <XAxis dataKey="month" /><Tooltip /><Bar dataKey="revenue" fill="#6d4aff" radius={8} maxBarSize={28}/>
             </BarChart>
           </ResponsiveContainer>
         </section>

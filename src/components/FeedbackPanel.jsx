@@ -20,7 +20,7 @@ export default function FeedbackPanel({ plan, onTop, onReset }) {
   }
 
   return (
-    <section className="card">
+    <section className="card feedback">
       <h3>Was this workspace helpful?</h3>
       <div className="filters">
         <button className="btn" aria-pressed={vote === 'up'} onClick={() => choose('up')}>👍 Helpful</button>
